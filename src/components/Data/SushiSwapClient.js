@@ -9,7 +9,7 @@ export const sushiswapClient = new ApolloClient({
   // to a different host
   link: new HttpLink({
     // pending uniswap with 'fixed' trade volumne
-    uri: "https://api.thegraph.com/subgraphs/name/uniswap/uniswap-v2",
+    uri: "https://api.thegraph.com/subgraphs/name/sushiswap/exchange",
   }),
   cache: new InMemoryCache(),
 });

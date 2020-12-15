@@ -37,13 +37,12 @@ function numberWithCommas(x) {
 }
 
 const Pool = (props) => {
-  const [client, setClient] = useState(uniswapClient);
+  const [client, setClient] = useState([]);
   const [pairData, setPairData] = useState([]);
   const [previousDayPairData, setPreviousDayPairData] = useState([]);
   const [previousMonthPairData, setPreviousMonthPairData] = useState([]);
 
   const getPairData = async (address) => {
-    console.log("CALLING GET PAIR DATA");
     const result = await client.query({
       query: TICKER_QUERY,
       variables: {
@@ -52,10 +51,7 @@ const Pool = (props) => {
       fetchPolicy: "cache-first",
     });
     let pair = result.data.pair;
-    console.log("Pair DATA");
-    console.log(pair);
-    console.log("RESERVE USD");
-    console.log(result.data.pair.reserveUSD);
+
     setPairData(result.data.pair);
   };
 
@@ -72,10 +68,7 @@ const Pool = (props) => {
       },
       fetchPolicy: "cache-first",
     });
-    console.log("PREVIOUS DAY PAIR DATA");
-    console.log(address);
-    console.log(utcOneDayBack);
-    console.log(previous.data.pairDayDatas[0]);
+
     setPreviousDayPairData(previous.data.pairDayDatas[0]);
   };
 
@@ -92,9 +85,7 @@ const Pool = (props) => {
       },
       fetchPolicy: "cache-first",
     });
-    console.log("PREVIOUS MONTH pairDATA");
-    console.log(utcOneMonthBack);
-    console.log(previousMonth.data.pairDayDatas[0]);
+
     setPreviousMonthPairData(previousMonth.data.pairDayDatas[0]);
   };
 
@@ -108,10 +99,7 @@ const Pool = (props) => {
     let old_eth = previous.reserveUSD / 2 / previous.reserve0;
     let new_token = current.reserveUSD / 2 / current.reserve1;
     let old_token = previous.reserveUSD / 2 / previous.reserve1;
-    console.log(new_eth);
-    console.log(old_eth);
-    console.log(new_token);
-    console.log(old_token);
+
     let new_ratio = new_eth / new_token;
     let old_ratio = old_eth / old_token;
     let price_ratio = new_ratio / old_ratio;
@@ -140,10 +128,11 @@ const Pool = (props) => {
   }
   useEffect(() => {
     getClient(props.market);
-    getPairData(props.address);
+
+    //getPairData(props.address);
     //getEtherPrice();
-    getPreviousPairData(props.address);
-    getPreviousMonthPairData(props.address);
+    //getPreviousPairData(props.address);
+    //getPreviousMonthPairData(props.address);
     //getPreviousMonthEthPrice();
   }, []);
 
