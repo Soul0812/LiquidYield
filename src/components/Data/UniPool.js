@@ -137,7 +137,7 @@ const UniPool = (props) => {
         {round(
           expectedFees(previousDayPairData.dailyVolumeUSD, pairData.reserveUSD),
           2
-        ).toString() + "%"}
+        ).toString() + " %"}
       </td>
       <td style={{ textAlign: "center" }}>
         {round(calculateIL(pairData, previousMonthPairData).toString(), 2) +
