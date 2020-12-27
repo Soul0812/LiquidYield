@@ -24,6 +24,7 @@ function ZapHome() {
         unsetWallet={() => setWalletConnect(false)}
         setAlert={(alert) => setAlert(alert)}
         disconnect={() => setWalletConnect(false)}
+        page="Zap"
       />
     </DrizzleProvider>
   ) : (
